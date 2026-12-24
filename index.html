@@ -555,6 +555,151 @@ h1{margin:0 0 20px;font-size:46px;font-weight:1000;-webkit-text-stroke:1px;lette
 .dlg-result .endActions .primary{flex:1.35}
 .dlg-result .endActions .ico{width:1.27em;height:1.27em}
 @media (prefers-reduced-motion:reduce){.nibble{display:none}}
+/* Study controls live outside the normal game build. */
+.studying .exitTrial{
+ padding:8px 22px;margin:10px 0 0;color:#78543b;background:#fff4d9;
+ border-radius:28px;font-size:22px;font-weight:700;border:2px solid #d9af7b
+}
+.studying .studyHomeExit{z-index:23}
+.studying .studyHomeExit .exitTrial{margin:0;padding:8px 23px;border-color:#ffebab;background:#235647f5;color:white;box-shadow:0 2px 5px #48230855}
+body.trialPage{overflow:auto;background:#f6f5ee;overscroll-behavior:auto}
+.trialPage #game{display:none}
+#studyRoot{
+ --ink:#173f36;--teal:#036a54;--dim:#53675e;--edge:#dbe0d6;--paper:#fffef9;
+ --num:"Avenir Next",ui-rounded,"Trebuchet MS",sans-serif;
+ min-height:100vh;min-height:100svh;display:grid;align-content:center;
+ color:var(--ink);font:15px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ background:linear-gradient(#143e3694,#112e2a91),var(--img-room) center center/cover fixed no-repeat;
+ padding:36px 16px
+}
+#studyRoot[hidden],#studyRoot [hidden]{display:none}
+#studyRoot h1,#studyRoot h2,#studyRoot h3,#studyRoot p{margin:0}
+#studyRoot button,#studyRoot select,#studyRoot .openGame{font:inherit;line-height:1.45;font-weight:650;cursor:pointer;padding:10px 16px;background:var(--paper);border-radius:10px;border:1px solid #bbcfc3;color:var(--ink);text-decoration:none}
+#studyRoot button:active{translate:0 1px}
+#studyRoot button:hover:not(:disabled){filter:brightness(.965)}
+#studyRoot button:disabled{opacity:.48;cursor:default}
+#studyRoot :focus-visible{outline:3px solid #ef9221;outline-offset:2px}
+#studyRoot .openGame,#studyRoot .choices button:first-child{background:var(--teal);border-color:var(--teal);color:#fff}
+.trialCard{
+ width:min(472px,100%);text-align:center;padding:62px 32px 23px;background:#fffaf0;
+ margin:76px auto 0;position:relative;box-shadow:0 6px #c5945b,0 18px 48px #1b271c60;
+ border-radius:32px;border:3px solid #ffda99
+}
+.trialMates{display:flex;position:absolute;justify-content:center;align-items:flex-end;width:100%;left:0;top:-88px}
+.trialPet{background:var(--img-pets) no-repeat;background-size:400% 200%;display:inline-block;flex:none;width:125px;height:125px;filter:drop-shadow(1px 4px 3px #573a2122)}
+.trialPet.kitten{background-position:0 100%}
+.trialMates .puppy{height:136px;width:136px;margin-left:-16px}
+.trialBrand{font-size:16px;letter-spacing:2px;font-weight:750;color:#9b5321}
+#studyRoot .trialCard h1{margin:4px auto 12px;letter-spacing:.02em;font-size:28px;color:#214f46}
+#studyRoot .trialCard p{margin:9px 0;text-align:left;line-height:1.7;font-size:16px;color:#465650}
+#studyRoot #trialStatus{text-align:center}
+.trialCard .choices{display:flex;gap:10px;margin:22px auto 7px}
+#studyRoot .choices button{flex:1;padding:13px 4px;border-radius:25px;white-space:nowrap}
+#studyRoot #newTrial{background:none;color:#246358;font-size:15px;border:0}
+#studyRoot #eraseTrial,#studyRoot #clearTrials{color:#994428}
+#studyRoot .studyLink{display:block;width:max-content;margin:15px auto 0;font-size:13px;text-underline-offset:3px;color:#616858}
+#studyRoot:has(.report){background:#f6f5ee;padding:0 26px 38px;align-content:start;user-select:text;-webkit-user-select:text}
+.report{width:min(1080px,100%);min-width:0;margin:auto}
+.report header,.studyLogo,.reportActions,.reportHeading,.funnelSteps,.visitHead,.emptyReport,.trialSlices{display:flex;align-items:center}
+.report header,.reportHeading,.visitHead{justify-content:space-between;gap:15px}
+.report header{padding:18px 0;border-bottom:1px solid #d6ddcf}
+.studyLogo{gap:10px;font-weight:750;font-size:19px}
+.studyLogo .trialPet{width:48px;height:48px}
+.studyLogo span{font-size:14px;letter-spacing:.04em;font-weight:600;color:#996532}
+.reportActions{gap:9px;flex-wrap:wrap;font-size:14px}
+#trialAlert:not(:empty){background:#f8e6be;color:#644009;padding:8px 13px;margin:15px 0 0;border-radius:9px}
+.reportHeading{margin:28px 0 19px}
+#studyRoot .report h1{font-size:32px;line-height:1.4;letter-spacing:1px;color:var(--ink)}
+.reportHeading label,.reportHeading p,.visitHead span{font-size:14px;color:var(--dim)}
+#studyRoot .reportHeading select{margin-left:5px;font-size:15px}
+.report .funnel,.visitTable{background:var(--paper);border-radius:16px;border:1px solid var(--edge);overflow:hidden}
+.funnelHead{background:#1c5046;color:#f1fbf5;letter-spacing:.035em;padding:14px 22px}
+.funnelHead b{color:#ffe4a6}
+.funnelSteps{align-items:stretch}
+.funnelStep{flex:1;min-width:0;padding:21px 25px}
+.funnelStep+.funnelStep{border-left:1px solid var(--edge)}
+.funnelStep:nth-child(2){background:#e0f2e8;color:#026750}
+.funnelStep h3{font-size:16px}
+.funnelStep b{display:block;font:750 38px/1.5 var(--num);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.funnelStep small{font:500 15px/1.5 var(--num);margin-left:14px;color:var(--dim);letter-spacing:0}
+.funnelStep progress{appearance:none;-webkit-appearance:none;width:100%;height:7px;display:block;border:none;border-radius:9px;margin:5px 0;overflow:hidden;background:#dce7db}
+.funnelStep progress::-webkit-progress-bar{background:#dce7db}
+.funnelStep progress::-webkit-progress-value{background:#5b997e;border-radius:10px}
+.funnelStep:nth-child(2) progress::-webkit-progress-value{background:var(--teal)}
+.trialSlices{padding:14px 22px;gap:8px 25px;flex-wrap:wrap;border-top:1px solid var(--edge);font-size:14px;color:var(--dim)}
+.trialSlices b{color:var(--ink);margin-left:7px;font-family:var(--num)}
+#studyRoot .studyNote{margin:12px 2px 22px;color:var(--dim);font-size:14px}
+.visitHead{padding:15px 22px}
+.visitHead h2{font-size:19px}
+.emptyReport{border-top:1px solid var(--edge);gap:20px;justify-content:center;padding:35px 23px 39px}
+.emptyReport .trialPet{width:85px;height:85px}
+.emptyReport h3{font-size:17px}
+.emptyReport p,.rulesNote p{font-size:14px;color:var(--dim)}
+.report summary{cursor:pointer;font-size:14px}
+.rulesNote{padding:19px 0;color:var(--teal)}
+#studyRoot .rulesNote p{margin:10px 0}
+#visitList details{border-top:1px solid var(--edge)}
+#visitList summary{display:grid;align-items:center;grid-template-columns:1fr 1fr 1fr 1fr .8fr;gap:8px;padding:13px 22px;font-size:15px}
+#visitList summary:hover{background:#f6f8ef}
+#visitList summary code{font-size:14px}
+#visitList summary code:before{content:"▸";color:var(--teal);margin-right:8px}
+#visitList details[open] summary code:before{content:"▾"}
+#visitList summary b{color:var(--teal)}
+#visitList summary small{color:#61756d;text-align:right}
+#studyRoot .eventTrace{padding:0 22px 17px;font-size:13px;background:#f4f6ed}
+.eventTrace ol{padding:9px 0 0;margin:0 0 9px;list-style:none}
+.eventTrace li{padding:4px 0;display:grid;grid-template-columns:78px 123px 1fr;align-items:baseline}
+.eventTrace time{font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--dim)}
+@media(max-width:740px){
+ #studyRoot:has(.report){padding-inline:13px;grid-template-columns:minmax(0,1fr)}
+ .report header{gap:10px;align-items:flex-start;flex-direction:column;padding:12px 0 14px}
+ .reportActions{gap:6px;width:100%;font-size:13px}
+ #studyRoot .reportActions>*{padding:9px 7px;flex:auto;text-align:center}
+ .studyLogo{font-size:17px}
+ .studyLogo .trialPet{height:39px;width:39px}
+ .reportHeading{margin:18px 0 13px;flex-wrap:wrap;gap:7px}
+ #studyRoot .report h1{font-size:25px}
+ .reportHeading label{font-size:0}
+ #studyRoot .reportHeading select{font-size:14px;padding:9px}
+ .reportHeading p,.visitHead span{font-size:12px}
+ .funnelHead{padding:11px;font-size:13px;letter-spacing:0}
+ .funnelStep{padding:11px 9px}
+ .funnelStep h3{font-size:13px}
+ .funnelStep b{font-size:27px}
+ .funnelStep small{display:block;margin:0 0 6px;font-size:13px}
+ .trialSlices{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:13px 9px;font-size:12px}
+ .trialSlices b{margin-left:4px}
+ .visitHead{padding:12px 10px}
+ .visitHead h2{font-size:16px}
+ .emptyReport{gap:10px;padding:21px 10px}
+ .emptyReport .trialPet{width:58px;height:58px}
+ #visitList summary{padding:13px 10px;grid-template-columns:1.1fr .85fr 1.02fr 1fr;gap:4px;font-size:13px}
+ #visitList summary code{font-size:12px}
+ #visitList summary small{grid-column:1/-1;text-align:left}
+ #studyRoot .eventTrace{padding-inline:12px}
+ .eventTrace li{grid-template-columns:60px 92px 1fr;font-size:12px}
+ #studyRoot{grid-template-columns:minmax(0,1fr);background-image:linear-gradient(#143e3694,#112e2a91),var(--img-portrait)}
+ .trialCard{padding:52px 19px 18px}
+ #studyRoot .trialCard h1{font-size:23px}
+ #studyRoot .trialCard p{font-size:15px}
+ #studyRoot .choices button{font-size:14px}
+ .trialMates{top:-74px}
+ .trialMates .puppy{height:114px;width:114px}
+ .trialMates .kitten{height:107px;width:107px}
+}
+@media(max-width:365px){.trialCard .choices{flex-direction:column}.trialSlices{grid-template-columns:1fr}.reportHeading label{font-size:13px}}
+@media(max-height:600px) and (min-width:560px){
+ #studyRoot{padding-block:14px}
+ .trialCard{margin:0 auto;width:min(600px,100%);padding:17px 24px 12px}
+ .trialMates{display:none}
+ #studyRoot .trialCard p{font-size:14px;margin:5px 0;line-height:1.45}
+ #studyRoot .trialCard h1{font-size:21px;margin:2px 0}
+ #studyRoot .choices{margin:13px 0}
+ #studyRoot .choices button{padding-block:8px}
+ #studyRoot .studyLink{margin-top:5px}
+}
+
+#game #withdrawTrial{display:block;margin:16px auto 0;padding:8px 20px;font-size:21px;cursor:pointer} #studyRoot .trialCard h1{font-size:clamp(20px,5.4vw,26px)}
 </style>
 </head>
 <body>
@@ -564,6 +709,197 @@ h1{margin:0 0 20px;font-size:46px;font-weight:1000;-webkit-text-stroke:1px;lette
 <script>
 'use strict'
 ;(()=>{
+// The trial is one visit, not a persistent install ID. No network transport.
+const studyVersion='bubbly-paws.care.1'
+const studyPrefix='bubblypaws.study.v1.'
+const idleGap=30*60*1000
+
+function trialRecorder(id,write,now=Date.now){
+ const sample={version:studyVersion,id,events:[]}
+ const start=now()
+ let last=start,seq=0,current=null,closed=false
+ function add(type,extra={}){
+  const stamp=Math.max(last,now())
+  if(closed)return false
+  if(stamp-last>=idleGap){
+   close('idle')
+   return false
+  }
+  last=stamp
+  sample.events.push({type,ms:last-start,round:seq,...extra})
+  write(sample,last)
+  return true
+ }
+ function close(reason){
+  if(closed)return
+  closed=true
+  // Session closure can happen without another game frame (e.g. pagehide).
+  const stamp=now()
+  if(stamp-last>=idleGap)reason='idle'
+  const ms=(reason==='idle'?last:Math.max(stamp,last))-start
+  if(current)sample.events.push({type:'round_exit',ms,round:seq,reason,...current.counts})
+  sample.events.push({type:'session_end',ms,round:seq,reason})
+  current=null
+  write(sample,start+ms)
+ }
+ function leave(reason){
+  if(!current||closed)return
+  add('round_exit',{reason,...current.counts})
+  current=null
+ }
+ function enter(level,source){
+  leave('restart')
+  if(closed)return
+  if(now()-last>=idleGap){close('idle');return}
+  seq++
+  current={worked:false,paid:false,counts:{stroke:0,heart:0,wrong:0,blocked:0}}
+  add('round_start',{level,source})
+ }
+ function event(e,shift){
+  if(!current||closed)return
+  if(e.type==='move'&&!e.automatic&&!current.worked){
+   current.worked=true
+   add('first_work',{method:e.dropFrom?'drag':'tap'})
+  }else if(e.type==='paid'&&!current.paid){
+   current.paid=true
+   add('first_payment',{amount:e.amount})
+  }else if(e.type==='pat'){
+   current.counts[e.stroke?'stroke':'heart']++
+  }else if(e.type==='end'){
+   add('round_result',{won:shift.passed,stars:shift.stars,served:shift.served,lost:shift.lost,
+    coins:shift.income,combo:shift.best,playMs:Math.round(shift.time*1000),...current.counts})
+   current=null
+  }
+ }
+ function mistake(kind){
+  if(current&&(kind==='blocked'||kind==='wrong'))current.counts[kind]++
+ }
+ add('session_start')
+ return {sample,enter,leave,event,mistake,close}
+}
+
+
+function openPublicTrial(launch, settings) {
+  const {site, page, endpoint} = settings
+  const expected = new URL(page)
+  // A QA copy, downloaded HTML or a different hosting path must stay offline.
+  if (location.origin !== expected.origin || ![expected.pathname, expected.pathname + 'index.html'].includes(location.pathname)) {
+    launch(null)
+    return
+  }
+  const brand = site === 'drag' ? '拖拽版' : '经营版'
+  const root = document.createElement('section')
+  root.id = 'studyRoot'
+  root.innerHTML = '<section class="trialCard" aria-labelledby="consentTitle">' +
+    '<div class="trialMates" aria-hidden="true"><i class="trialPet kitten"></i><i class="trialPet puppy"></i></div>' +
+    '<div class="trialBrand">泡泡爪爪 · ' + brand + '</div><h1 id="consentTitle">愿意分享这次试玩记录吗？</h1>' +
+    '<p>同意后，浏览器会保存一个随机编号，并将编号、关卡操作、收款、结算和时间发送到腾讯云，帮助我们了解试玩和回访情况。</p>' +
+    '<p>两种选择都保留游戏存档。你可以在暂停或结算时撤回本次记录。</p>' +
+    '<div class="choices"><button id="trialYes" type="button">同意并试玩</button>' +
+    '<button id="trialNo" type="button">不记录，直接玩</button></div></section>'
+  document.body.append(root)
+  document.body.classList.add('trialPage', 'studying')
+  root.querySelector('#trialYes').onclick = () => begin(true)
+  root.querySelector('#trialNo').onclick = () => begin(false)
+  function begin(consented) {
+    root.remove()
+    document.body.classList.remove('trialPage')
+    let study = null
+    if (consented) {
+      try { study = cloudSession(site, endpoint) } catch {}
+    }
+    launch(study)
+  }
+}
+
+function cloudSession(site, endpoint) {
+  const random = size => Array.from(crypto.getRandomValues(new Uint8Array(size)), b => b.toString(16).padStart(2,'0')).join('')
+  const id = random(12), token = random(32)
+  const key = 'bubblypaws.cloud.browser.v1'
+  let visitor = random(16)
+  try {
+    const existing = localStorage.getItem(key)
+    if (existing && /^[a-f0-9]{32}$/.test(existing)) visitor = existing
+    else localStorage.setItem(key, visitor)
+  } catch {}
+  // Only this visit is kept in memory. Never take records from the local study.
+  let pending = '', sending = '', tries = 0, timer, state = 'recording'
+  const stopped = () => state !== 'recording'
+  const redraw = () => {
+    const button = document.getElementById('withdrawTrial')
+    if (!button) return
+    button.textContent = ({
+      recording: '撤回本次试玩记录', removing: '正在撤回…', removed: '本次记录已撤回',
+      retry: '撤回未成功，点击重试'
+    })[state]
+    button.disabled = state === 'removed' || state === 'removing'
+  }
+  async function send(force = false) {
+    if (!pending || (sending && !force) || (sending === pending && state !== 'recording')) return
+    clearTimeout(timer)
+    const body = pending
+    sending = body
+    let ok = false, permanent = false
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+        cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout?.(12000)
+      })
+      permanent = [400,403,405,409,413].includes(res.status)
+      ok = res.ok && (await res.json()).ok === true
+    } catch {}
+    if (sending !== body) return
+    sending = ''
+    if (pending !== body) { send(); return }
+    if (ok) {
+      pending = ''
+      tries = 0
+      if (stopped()) { state = 'removed'; redraw() }
+    } else {
+      if (stopped()) { state = 'retry'; redraw() }
+      if (!permanent && tries < 6) timer = setTimeout(send, Math.min(30000, 1000 * 2 ** tries++))
+    }
+  }
+  const recorder = trialRecorder(id, sample => {
+    if (stopped()) return
+    const body = JSON.stringify({ op: 'save', site, id, token, visitor, sample })
+    if (body.length > 60 * 1024 || sample.events.length > 800) return
+    pending = body
+    tries = 0
+    send()
+  })
+  window.addEventListener('online', () => { tries = 0; send(true) })
+  window.addEventListener('pagehide', e => {
+    if (!stopped() && !e.persisted) recorder.close('pagehide')
+    if (pending !== sending) send(true)
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && pending !== sending) send(true)
+  })
+  return {
+    ...recorder,
+    panel(box) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.id = 'withdrawTrial'
+      button.className = 'exitTrial'
+      button.onclick = () => {
+        if (!stopped() && !confirm('停止统计并撤回本次云端试玩记录？游戏进度会保留。')) return
+        state = 'removing'
+        redraw()
+        try { if (localStorage.getItem(key) === visitor) localStorage.removeItem(key) } catch {}
+        pending = JSON.stringify({ op: 'erase', id, token, site })
+        tries = 0
+        send(true)
+      }
+      box.append(button)
+      redraw()
+    }
+  }
+}
+
+function launchGame(study){
 const QA_BUILD=false
 // Only the stations listed on the ticket are required, always left to right.
 // Single-service specials can change the label, price or time at their station.
@@ -817,9 +1153,9 @@ class Shift {
    this.emit('return',out)
   }
   const wet=this.station(0)
-  if(wet&&!wet.remaining&&!wet.soothing&&nextFor(wet)===1&&!scared(wet)&&!this.station(1))this.act(wet)
+  if(wet&&!wet.remaining&&!wet.soothing&&nextFor(wet)===1&&!scared(wet)&&!this.station(1))this.act(wet,true)
  }
- act(p){
+ act(p,automatic=false){
   if(this.finished||!this.pets.includes(p))return 'busy'
   if(p.soothing>0)return 'busy'
   if(p.remaining>0){
@@ -862,7 +1198,7 @@ class Shift {
   p.duration=duration(machine,this.up[machine],p.order,p.breed)
   p.remaining=p.duration
   p.patted=false
-  this.emit('move',p,{from})
+  this.emit('move',p,{from,automatic})
   return 'started'
  }
  checkEnd(){
@@ -1783,6 +2119,7 @@ function drawPanel(){
   <section role="dialog" aria-modal="true" class="panel dlg-${panel}">${html}</section>
  </div>`)
  const boxEl=$('modal').querySelector('section')
+ if(panel==='pause'||panel==='result')study?.panel(boxEl)
  if(old?.querySelector('.dlg-'+panel))boxEl.style.animation='none'
  const k=Math.min((L.H-65)/boxEl.offsetHeight,(L.W-32)/boxEl.offsetWidth,L.port?1.04:1)
  boxEl.style.transform='scale('+k+')'
@@ -1794,10 +2131,10 @@ function panelAction(type,i){
   return
  }
  if(managementAction(type,i))return
- if(type==='level'){start(i);return}
+ if(type==='level'){start(i,'select');return}
  if(type==='home'){sfx('tap');home();return}
- if(type==='restart'){start(shift.day);return}
- if(type==='next'&&shift.passed)start(shift.day+1)
+ if(type==='restart'){start(shift.day,'restart');return}
+ if(type==='next'&&shift.passed)start(shift.day+1,'next')
 }
 
 let scene='home',panel='',shift=null,lastFrame=0,toastId
@@ -1810,8 +2147,9 @@ function render(){
  if(panel)drawPanel()
  lastFrame=performance.now()
 }
-function start(day){
+function start(day,source='home'){
  if(!unlocked(day))return
+ study?.enter(day+1,source)
  scene='play';panel=''
  shift=new Shift(day,save.up,save)
  palsTogether=false
@@ -1827,6 +2165,7 @@ function meetNext(){
  if(shift.meet)showPanel('meet')
 }
 function home(){
+ study?.leave('home')
  panel=''
  scene='home';shift=null
  render()
@@ -1939,6 +2278,7 @@ function flush(){
  if(!evts.length)return
  syncActors()
  for(const evt of evts){
+  study?.event(evt,shift)
   if(evt.type==='end'){
    settle(shift)
    updateHUD()
@@ -1950,6 +2290,7 @@ function flush(){
 function interact(p){
  if(!p||shift.finished)return
  const result=shift.act(p)
+ study?.mistake(result)
  if(result==='blocked'){
   const next=nextFor(p),waiting=shift.station(next)
   const action=waiting.remaining?'还在使用':collectable(waiting)?'等你收款':'需要先移走宠物'
@@ -2034,7 +2375,8 @@ setupArt()
 render()
 requestAnimationFrame(frame)
 
-
+}
+openPublicTrial(launchGame,{"site":"global","page":"https://nuclearwash198941.github.io/bubbly-paws-play/","endpoint":"https://suitable-wallaby-d5es105af2780b2-1257907098.ap-shanghai.app.tcloudbase.com/bp-play-ingest-v1"})
 })()
 </script>
 </body></html>
