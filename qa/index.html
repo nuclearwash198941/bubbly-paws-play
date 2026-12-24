@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="theme-color" content="#164459">
 <title>泡泡爪爪 · 海湾小店 · 亲手护理经营版 · QA</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='24' fill='%23fd9192'/%3E%3Cg fill='white'%3E%3Cellipse cx='25' cy='31' rx='13' ry='9'/%3E%3Ccircle cx='13' cy='20' r='4'/%3E%3Ccircle cx='25' cy='14' r='5'/%3E%3Ccircle cx='37' cy='20' r='4'/%3E%3C/g%3E%3C/svg%3E">
@@ -1556,7 +1556,7 @@ function setupStrokes(){
   if(travel<6)return
   blockStrokeClick=true
   if(panel||scene!=='play'||shift.finished||!shift.pets.includes(p)||p.step!==step||!canStroke(p))return stopStroke()
-  const x=e.clientX/L.scale,y=e.clientY/L.scale
+  const {x,y}=gamePoint(e.clientX,e.clientY)
   if(Math.abs(x-spot.x)>spot.size*.64||Math.abs(y-spot.y)>spot.size*.64)return stopStroke()
   if(!s.mark){
    if(e.type==='pointermove'&&e.isTrusted&&e.buttons)game.setPointerCapture(s.pointer)
@@ -1633,7 +1633,8 @@ function farewell(p,x,y,size){
 function flyCoins(x,y,size,streak){
  if(!motion())return
  const fx=$('effects'),wallet=$('cash').parentElement.querySelector('.ico')
- const dest=wallet.getBoundingClientRect(),tx=(dest.x+dest.width/2)/L.scale,ty=(dest.y+dest.height/2)/L.scale
+ const dest=wallet.getBoundingClientRect()
+ const {x:tx,y:ty}=gamePoint(dest.x+dest.width/2,dest.y+dest.height/2)
  const n=3+Math.min(streak,3),out=x>L.c?1:-1
  const startY=y+size*.05
  for(let i=0;i<n;i++){
@@ -1903,13 +1904,22 @@ const $=id=>document.getElementById(id)
 const clamp=(n,a,b)=>Math.min(Math.max(n,a),b)
 let L
 function layout(){
- const ww=window.innerWidth,hh=window.innerHeight
+ const width=window.innerWidth,height=window.innerHeight
+ // A portrait-locked phone still uses the same room as a landscape phone.
+ const rotated=width<height&&width<=600&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)
+ const ww=rotated?height:width,hh=rotated?width:height
  const port=ww/hh<.99, scale=port?Math.min(ww/720,hh/1140):Math.min(ww/1190,hh/790)
  const W=ww/scale,H=hh/scale,c=W/2
  const four=scene==='play'&&shift.seats===4
- L={port,W,H,scale,c,four,...roomLayout(port,W,H,four),
+ L={port,W,H,scale,c,four,rotated,...roomLayout(port,W,H,four),
     hud:port?68:50,foot:port?H-(save.garden?45:56):H-34}
- game.style.cssText=`width:${W}px;height:${H}px;transform:scale(${scale})`
+ const turn=rotated?`translateX(${width}px) rotate(90deg) `:''
+ game.style.cssText=`width:${W}px;height:${H}px;transform:${turn}scale(${scale})`
+}
+// Hit testing and effects both need the inverse of the game transform.
+function gamePoint(clientX,clientY){
+ const x=clientX/L.scale,y=clientY/L.scale
+ return L.rotated?{x:y,y:L.H-x}:{x,y}
 }
 const pos=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w? w+'px':'max-content'};height:${h?h+'px':'max-content'}`
 const box=(x,y,w,h,html,cls='',id='')=>`<div ${id?'id="'+id+'"':''} class="pos ${cls}" style="${pos(x,y,w,h)}">${html}</div>`
