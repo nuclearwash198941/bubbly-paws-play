@@ -1249,7 +1249,11 @@ function settle(run){
  run.settled=true
  run.reward=run.stars===3&&save.stars[run.day]<3
  if(run.reward)save.snacks++
- save.coins+=run.income
+ // First-time guests can take their time and still afford one upgrade.
+ // Keep the grant separate from service income in the study and results.
+ run.starterBonus=run.day===0&&run.stars>0&&!save.stars[0]?
+  Math.max(0,shopPrice[0]-save.coins-run.income):0
+ save.coins+=run.income+run.starterBonus
  save.stars[run.day]=Math.max(save.stars[run.day],run.stars)
  persist()
 }
@@ -2711,7 +2715,7 @@ function result(){
  return `<div class="outcome${preview?' preview':''}"><div class="summary">
   <div class="ranks">${stars(shift.stars)}</div>${title(head,false)}
   <div class="scores"><span>${icon('heart')}${shift.served} / ${shift.count} 单</span><span>最高 ${shift.best} 连单</span><span>${icon('coin')}+${shift.income}</span></div>
-  <div class="earnings">${shift.extraIncome?'<b>含造型加奖 +'+shift.extraIncome+'</b>':''}${shift.reward?itemArt(0)+' 首次三星 +1 块':''}</div>
+  <div class="earnings">${shift.starterBonus?'<b>新手奖励 +'+shift.starterBonus+' 金币</b>':''}${shift.extraIncome?'<b>含造型加奖 +'+shift.extraIncome+'</b>':''}${shift.reward?itemArt(0)+' 首次三星 +1 块':''}</div>
   ${!shift.passed?'<div class="tryTip">'+lossTip()+'</div>':''}
   </div>
   ${preview?nextGuests():''}
